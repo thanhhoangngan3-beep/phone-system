@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手机系统 - 隐私保护</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 锁屏界面 -->
+    <div id="lock-screen" class="screen active">
+        <div class="lock-background"></div>
+        <div class="lock-overlay"></div>
+        <div class="status-bar">
+            <span class="time" id="lock-time">13:14</span>
+            <span class="battery">🔋 85%</span>
+        </div>
+        <div class="lock-content">
+            <div class="date-display" id="lock-date">Tuesday, May 20</div>
+            <div class="time-display" id="lock-time-large">13:14</div>
+            <div class="password-section">
+                <input type="password" id="lock-password" placeholder="8位密码（纪念日）" maxlength="8">
+                <button id="unlock-btn">解锁</button>
+            </div>
+            <p class="error-message" id="lock-error"></p>
+        </div>
+        <div class="swipe-bar"></div>
+    </div>
+
+    <!-- 主界面 -->
+    <div id="home-screen" class="screen">
+        <div class="status-bar">
+            <span class="time">10:31</span>
+            <span class="signal">📶</span>
+            <span class="battery">🔋 85%</span>
+        </div>
+        <div class="home-content">
+            <div class="app-grid">
+                <div class="app" id="app-camera">
+                    <img src="icon-camera.png" alt="相机" class="app-icon-img">
+                    <span class="app-name">相机</span>
+                </div>
+                <div class="app" id="app-album">
+                    <img src="icon-album.png" alt="相册" class="app-icon-img">
+                    <span class="app-name">相册</span>
+                </div>
+                <div class="app" id="app-music">
+                    <img src="icon-music.png" alt="音乐" class="app-icon-img">
+                    <span class="app-name">音乐</span>
+                    <span class="playing-indicator" id="music-indicator"></span>
+                </div>
+                <div class="app" id="app-wechat">
+                    <img src="icon-wechat.png" alt="微信" class="app-icon-img">
+                    <span class="app-name">微信</span>
+                    <span class="badge">1</span>
+                </div>
+                <div class="app" id="app-memo">
+                    <img src="icon-memo.png" alt="备忘录" class="app-icon-img">
+                    <span class="app-name">备忘录</span>
+                </div>
+                <div class="app" id="app-settings">
+                    <img src="icon-settings.png" alt="设置" class="app-icon-img">
+                    <span class="app-name">设置</span>
+                </div>
+                <div class="app" id="app-honor">
+                    <img src="icon-honor.png" alt="王者荣耀" class="app-icon-img">
+                    <span class="app-name">王者荣耀</span>
+                </div>
+                <div class="app" id="app-valorant">
+                    <img src="icon-valorant.png" alt="掌上无畏契约" class="app-icon-img">
+                    <span class="app-name">掌上无畏契约</span>
+                </div>
+            </div>
+        </div>
+        <div class="home-button"></div>
+    </div>
+
+    <!-- 王者荣耀界面 -->
+    <div id="honor-screen" class="screen">
+        <div class="nav-bar">
+            <button class="back-btn">←</button>
+            <h2>王者荣耀</h2>
+            <span class="empty"></span>
+        </div>
+        <div class="honor-content">
+            <div class="honor-message">
+                <p>宝子，不会以为我真的能把农给你搬过来吧</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 掌上无畏契约界面 -->
+    <div id="valorant-screen" class="screen">
+        <div class="nav-bar">
+            <button class="back-btn">←</button>
+            <h2>掌上无畏契约</h2>
+            <span class="empty"></span>
+        </div>
+        <div class="valorant-content">
+            <div class="daily-shop">
+                <h3>🎁 每日商店</h3>
+                <div class="shop-items" id="shop-items">
+                    <!-- 商品将通过JS生成 -->
+                </div>
+                <button class="refresh-btn" id="refresh-btn">🔄 刷新商店</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 相册界面 -->
+    <div id="album-screen" class="screen">
+        <div class="nav-bar">
+            <button class="back-btn">←</button>
+            <h2>相册</h2>
+            <span class="empty"></span>
+        </div>
+        <div class="album-content">
+            <div class="album-grid">
+                <div class="photo-item" id="puzzle-photo">
+                    <img src="photo1.jpg" alt="照片1">
+                </div>
+                <div class="photo-item">
+                    <img src="photo2.jpg" alt="照片2">
+                </div>
+                <div class="photo-item">
+                    <img src="photo3.jpg" alt="照片3">
+                </div>
+                <div class="photo-item">
+                    <img src="photo4.jpg" alt="照片4">
+                </div>
+                <div class="photo-item">
+                    <img src="photo5.jpg" alt="照片5">
+                </div>
+                <div class="photo-item">
+                    <img src="photo6.jpg" alt="照片6">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 拼图界面 -->
+    <div id="puzzle-screen" class="screen">
+        <div class="nav-bar">
+            <button class="back-btn">←</button>
+            <h2>拼图</h2>
+            <span class="empty"></span>
+        </div>
+        <div class="puzzle-container">
+            <div id="puzzle-board">
+                <!-- 拼图块将通过JS生成 -->
+            </div>
+            <div class="puzzle-info">
+                <span id="moves">步数: 0</span>
+                <span id="timer">时间: 00:00</span>
+                <button id="shuffle-btn">重新打乱</button>
+            </div>
+            <div class="puzzle-complete" id="puzzle-complete">
+                <h2>🎉 恭喜完成！</h2>
+                <p>线索：查看短信中的神秘坐标</p>
+                <button id="puzzle-back">返回</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 备忘录界面 -->
+    <div id="memo-screen" class="screen">
+        <div class="nav-bar">
+            <button class="back-btn">←</button>
+            <h2>备忘录</h2>
+            <span class="empty"></span>
+        </div>
+        <div class="memo-content">
+            <div class="memo-list">
+                <div class="memo-item">
+                    <h3>重要日期</h3>
+                    <p>我们的纪念日：2026年2月25日</p>
+                    <p>我的生日：5月19日</p>
+                    <p>小蕊的生日：新历1月6日（农历除夕）</p>
+                </div>
+                <div class="memo-item">
+                    <h3>待办事项</h3>
+                    <p>1. 和小蕊吃晚饭</p>
+                    <p>2. 和小蕊一起去酒店</p>
+                    <p>3. 和小蕊一起打瓦</p>
+                </div>
+                <div class="memo-item">
+                    <h3>💖 关于小蕊</h3>
+                    <p>小蕊是我最爱的女朋友，温柔又可爱，总是给我满满的惊喜和爱。</p>
+                    <p>她的笑容是我每天最期待的事情，希望能一直陪在她身边。</p>
+                </div>
+                <div class="memo-item secret">
+                    <h3>🔐 加密备忘录</h3>
+                    <p>找到所有线索后，前往设置查看最终惊喜</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 短信界面 -->
+    <div id="messages-screen" class="screen">
+        <div class="nav-bar">
+            <button class="back-btn">←</button>
+            <h2>短信</h2>
+            <span class="empty"></span>
+        </div>
+        <div class="messages-content">
+            <div class="message-thread">
+                <div class="message unread">
+                    <div class="message-header">
+                        <span class="sender">神秘人</span>
+                        <span class="time">刚刚</span>
+                    </div>
+                    <div class="message-body">
+                        坐标已发送：<br>
+                        <strong>N 39° 54' 26.6"</strong><br>
+                        <strong>E 116° 23' 40.2"</strong><br>
+                        <br>
+                        提示：这个坐标指向我们第一次约会的地方
+                    </div>
+                </div>
+                <div class="message">
+                    <div class="message-header">
+                        <span class="sender">妈妈</span>
+                        <span class="time">今天 09:00</span>
+                    </div>
+                    <div class="message-body">
+                        记得今天是个特殊的日子哦~
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音乐界面 -->
+    <div id="music-screen" class="screen">
+        <div class="nav-bar">
+            <button class="back-btn">←</button>
+            <h2>音乐</h2>
+            <span class="empty"></span>
+        </div>
+        <div class="music-content">
+            <div class="album-art">
+                <div class="album-cover" id="album-cover">🎂</div>
+            </div>
+            <div class="song-info">
+                <h3 id="song-title">生日快乐歌</h3>
+                <p id="song-artist">🎵 祝你生日快乐</p>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            <div class="time-display">
+                <span id="current-time">0:00</span>
+                <span id="total-time">1:30</span>
+            </div>
+            <div class="music-controls">
+                <button class="control-btn" id="prev-btn">⏮️</button>
+                <button class="control-btn play-btn" id="play-btn">▶️</button>
+                <button class="control-btn" id="next-btn">⏭️</button>
+            </div>
+            <div class="volume-control">
+                <span class="volume-icon">🔊</span>
+                <input type="range" id="volume-slider" min="0" max="100" value="50">
+            </div>
+            <div class="playlist-section">
+                <div class="playlist-header">
+                    <h4>🎶 播放列表</h4>
+                    <button class="upload-btn" id="upload-btn">📤 上传音乐</button>
+                    <input type="file" id="music-file-input" accept="audio/*" style="display: none;">
+                </div>
+                <div class="playlist" id="playlist">
+                    <div class="empty-playlist" id="empty-playlist" style="display: block;">
+                        <p>暂无音乐，点击上方按钮上传歌曲吧！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 相机界面 -->
+    <div id="camera-screen" class="screen">
+        <div class="nav-bar">
+            <button class="back-btn">←</button>
+            <h2>相机</h2>
+            <span class="empty"></span>
+        </div>
+        <div class="camera-content">
+            <div class="camera-viewfinder">
+                <div class="camera-frame">
+                    <div class="camera-focus" id="focus-square"></div>
+                    <div class="camera-guides">
+                        <div class="guide-line horizontal"></div>
+                        <div class="guide-line horizontal middle"></div>
+                        <div class="guide-line vertical"></div>
+                        <div class="guide-line vertical middle"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="camera-controls">
+                <button class="camera-btn" id="flip-camera">🔄</button>
+                <button class="camera-btn capture-btn" id="capture-btn">📷</button>
+                <button class="camera-btn" id="flash-toggle">⚡</button>
+            </div>
+            <div class="camera-preview" id="camera-preview">
+                <div class="preview-image" id="preview-img"></div>
+                <button class="close-preview" id="close-preview">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 设置界面 -->
+    <div id="settings-screen" class="screen">
+        <div class="nav-bar">
+            <button class="back-btn">←</button>
+            <h2>设置</h2>
+            <span class="empty"></span>
+        </div>
+        <div class="settings-content">
+            <div class="settings-section">
+                <div class="settings-item">
+                    <span class="icon">👤</span>
+                    <span class="label">个人信息</span>
+                </div>
+                <div class="settings-item">
+                    <span class="icon">🔔</span>
+                    <span class="label">通知设置</span>
+                </div>
+                <div class="settings-item" id="secret-item">
+                    <span class="icon">🎁</span>
+                    <span class="label">惊喜礼物</span>
+                    <span class="arrow">›</span>
+                </div>
+                <div class="settings-item">
+                    <span class="icon">🔒</span>
+                    <span class="label">隐私与安全</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 惊喜界面 -->
+    <div id="secret-screen" class="screen">
+        <div class="nav-bar">
+            <button class="back-btn">←</button>
+            <h2>惊喜礼物</h2>
+            <span class="empty"></span>
+        </div>
+        <div class="secret-content">
+            <div class="gift-box">
+                <div class="gift-ribbon"></div>
+                <div class="gift-bow"></div>
+            </div>
+            <h1>🎂 生日快乐！</h1>
+            <p class="birthday-message">
+                叮咚！系统提示：你的专属生日惊喜已上线！ ✨<br>
+                <br>
+                亲爱的男朋友，生日大快乐！<br>
+                <br>
+                为了庆祝你的破壳日，本首席设计师（也就是你美丽可爱的女朋友）为你量身定制了这款专属网页。请放心，这里绝对没有 Bug（有也当做没有），只有我对你 360 度无死角的爱！<br>
+                <br>
+                希望新的一岁，你的烦恼能像被一键清除的代码一样消失得无影无踪，而你的快乐能像无限循环的弹窗一样接连不断！<br>
+                <br>
+                准备好接收你的生日大礼包了吗？请男主角准备开启你的专属礼物吧！
+            </p>
+            <button class="receive-gift-btn" id="receive-gift-btn">🎁 点击接收礼物</button>
+            <div class="video-section" id="video-section" style="display: none;">
+                <div class="video-placeholder">
+                    🎬 点击播放生日祝福视频
+                </div>
+            </div>
+            <div class="coupon-section" id="coupon-section" style="display: none;">
+                <div class="coupon">
+                    <div class="coupon-code">
+                        🎁 礼物兑换码
+                    </div>
+                    <div class="coupon-input-container">
+                        <input type="text" id="coupon-input" placeholder="输入兑换码" maxlength="4">
+                        <button id="redeem-btn">兑换</button>
+                    </div>
+                    <p class="error-message" id="coupon-error">兑换码错误</p>
+                </div>
+            </div>
+            <div class="gift-image-container" id="gift-image-container" style="display: none;">
+                <div class="gift-image-wrapper">
+                    <img src="gift-image.jpg" alt="生日礼物" class="gift-image">
+                    <div class="gift-label">🎁 你的专属礼物</div>
+                </div>
+            </div>
+            <div class="final-message" id="final-message" style="display: none;">
+                <p>❤️ 爱你永远 ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 礼物弹窗 -->
+    <div id="gift-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-gift-container">
+                <img src="gift-image.jpg" alt="生日礼物" id="modal-gift-image">
+            </div>
+            <div class="modal-label">快上号看看领取小蕊送给你的专属礼物吧！</div>
+        </div>
+    </div>
+
+    <!-- 微信界面 -->
+    <div id="wechat-screen" class="screen">
+        <div class="nav-bar">
+            <button class="back-btn">←</button>
+            <h2>微信</h2>
+            <span class="empty"></span>
+        </div>
+        <div class="wechat-content">
+            <div class="chat-list">
+                <div class="chat-item" data-chat="ruidawang">
+                    <div class="chat-avatar">💕</div>
+                    <div class="chat-info">
+                        <div class="chat-name">蕊大王</div>
+                        <div class="chat-message">下班辛苦啦，赶紧探索一下我给你准备的礼物吧，嘻嘻。</div>
+                    </div>
+                    <div class="chat-time">刚刚</div>
+                </div>
+                <div class="chat-item" data-chat="baba">
+                    <div class="chat-avatar">👨</div>
+                    <div class="chat-info">
+                        <div class="chat-name">爸爸</div>
+                        <div class="chat-message">儿子生日快乐！晚上回家吃饭</div>
+                    </div>
+                    <div class="chat-time">10:30</div>
+                </div>
+                <div class="chat-item" data-chat="mama">
+                    <div class="chat-avatar">👩</div>
+                    <div class="chat-info">
+                        <div class="chat-name">妈妈</div>
+                        <div class="chat-message">儿子生日快乐！妈妈给你做了长寿面</div>
+                    </div>
+                    <div class="chat-time">09:15</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 聊天界面 -->
+    <div id="chat-screen" class="screen">
+        <div class="nav-bar">
+            <button class="back-btn">←</button>
+            <h2 id="chat-title">蕊大王</h2>
+            <span class="empty"></span>
+        </div>
+        <div class="chat-content" id="chat-messages">
+            <div class="message received">
+                <div class="message-content">宝子，今天虽然还没到你生日，但是我提前给你过生日！</div>
+                <div class="message-time">18:00</div>
+            </div>
+            <div class="message sent">
+                <div class="message-content">谢谢宝宝。</div>
+                <div class="message-time">18:01</div>
+            </div>
+            <div class="message received">
+                <div class="message-content">下班辛苦啦，赶紧探索一下我给你准备的礼物吧，嘻嘻。</div>
+                <div class="message-time">18:02</div>
+            </div>
+            <div class="message sent">
+                <div class="message-content">好嘚，俺迫不及待啦</div>
+                <div class="message-time">18:03</div>
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chat-input" placeholder="输入消息...">
+            <button id="send-btn">发送</button>
+        </div>
+    </div>
+
+    <!-- 图片查看弹窗 -->
+    <div id="photo-modal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img id="modal-photo" src="" alt="图片查看">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
